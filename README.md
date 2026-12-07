@@ -9,6 +9,7 @@
     <a href="https://axyndra-research.org"><strong>Website</strong></a> &middot;
     <a href="https://axyndra-research.org/q-genesis/"><strong>Project Q-Genesis</strong></a> &middot;
     <a href="https://github.com/Axyndra-Research/axyndra-rg-ising"><strong>4L-RG Replication Repo</strong></a> &middot;
+    <a href="https://doi.org/10.5281/zenodo.24957788"><strong>DOI: 10.5281/zenodo.24957788</strong></a> &middot;
     <a href="mailto:chris@axyndra-research.org"><strong>chris@axyndra-research.org</strong></a>
   </p>
 </div>
