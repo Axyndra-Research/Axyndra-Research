@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://axyndra-research.org">
-    <img src="https://axyndra-research.org/assets/axyndra-logo.png" alt="Axyndra Research — Intelligence without brute force." width="260" />
+    <img src="./logo-banner.png" alt="Axyndra Research — Intelligence without brute force." width="290" />
   </a>
 
   <h3>Independent Computational Physics &amp; Discrete Optimization Research</h3>
