@@ -11,7 +11,8 @@
     <a href="https://github.com/Axyndra-Research/axyndra-opt"><strong>axyndra-opt v0.1.0 + MCP</strong></a> &middot;
     <a href="https://github.com/Axyndra-Research/axyndra-rg-ising"><strong>axyndra-rg-ising v0.2.0</strong></a> &middot;
     <a href="https://github.com/Axyndra-Research/axyndra-papers"><strong>Papers #1&ndash;#3</strong></a> &middot;
-    <a href="https://doi.org/10.5281/zenodo.24985386"><strong>Paper #3 DOI</strong></a>
+    <a href="https://doi.org/10.5281/zenodo.24985386"><strong>Paper #3 DOI</strong></a> &middot;
+    <a href="https://x.com/axyndraresearch"><strong>X (@axyndraresearch)</strong></a>
   </p>
 </div>
 
@@ -52,4 +53,5 @@ Solved strictly from raw instance files on a single RTX 4090 (`$0` cloud spend) 
 ### Correspondence & External Reproduction
 - **Proof + Tools Hub:** https://axyndra-research.org/q-genesis/
 - **Lab Portal:** https://axyndra-research.org
+- **X (Twitter):** https://x.com/axyndraresearch (`@axyndraresearch`)
 - **Email:** chris@axyndra-research.org
