@@ -8,7 +8,7 @@
   <p>
     <a href="https://axyndra-research.org"><strong>Website</strong></a> &middot;
     <a href="https://axyndra-research.org/q-genesis/"><strong>Proof + Tools Hub</strong></a> &middot;
-    <a href="https://github.com/Axyndra-Research/axyndra-opt"><strong>axyndra-opt v0.1.0 + MCP</strong></a> &middot;
+    <a href="https://github.com/Axyndra-Research/axyndra-opt"><strong>axyndra-opt v0.1.2 (PyPI) + MCP</strong></a> &middot;
     <a href="https://github.com/Axyndra-Research/axyndra-rg-ising"><strong>axyndra-rg-ising v0.2.0</strong></a> &middot;
     <a href="https://github.com/Axyndra-Research/axyndra-papers"><strong>Papers #1&ndash;#3</strong></a> &middot;
     <a href="https://doi.org/10.5281/zenodo.24985386"><strong>Paper #3 DOI</strong></a> &middot;
@@ -38,7 +38,7 @@ Solved strictly from raw instance files on a single RTX 4090 (`$0` cloud spend) 
 
 | Repository | Release | Summary |
 |---|---|---|
-| [**`axyndra-opt`**](https://github.com/Axyndra-Research/axyndra-opt) | [`v0.1.0`](https://github.com/Axyndra-Research/axyndra-opt/releases/tag/v0.1.0) (MIT) | Unified Python + NVRTC-CUDA + HiGHS MILP suite (`solve_ising`, `solve_low_rank_qp`/`solve_portfolio`, `solve_network_qap`, `solve_steiner_packing`), automatic `detect_structure()` + `dense_full_rank_psd` gate, mandatory exact verification, **`23.35 s`** 5-regime `axyndra-opt bench`, and zero-dependency local **`axyndra-opt-mcp`** stdio server (`0.133 s` verified RAG allocation, `0.138 s` proven-optimal 3D routing). |
+| [**`axyndra-opt`**](https://github.com/Axyndra-Research/axyndra-opt) | [`v0.1.2`](https://github.com/Axyndra-Research/axyndra-opt/releases/tag/v0.1.2) &middot; [PyPI](https://pypi.org/project/axyndra-opt/) (MIT) | Unified Python + NVRTC-CUDA + HiGHS MILP suite (`solve_ising`, `solve_low_rank_qp`/`solve_portfolio`, `solve_network_qap`, `solve_steiner_packing`), automatic `detect_structure()` + `dense_full_rank_psd` gate, mandatory exact verification, **`23.35 s`** 5-regime `axyndra-opt bench`, and zero-dependency local **`axyndra-opt-mcp`** stdio server (`0.133 s` verified RAG allocation, `0.138 s` proven-optimal 3D routing). |
 | [**`axyndra-rg-ising`**](https://github.com/Axyndra-Research/axyndra-rg-ising) | [`v0.2.0`](https://github.com/Axyndra-Research/axyndra-rg-ising/releases/tag/v0.2.0) (MIT) | Standalone `4L-RG-v2`, 100%-GPU `CorrCore`/`CorrTunnel-RG` (`7/7` expander wins up to `9.58x` vs `v2`, $p=0.00195$), and `AEGSelfGate` — verified **`125/125`** across Ampere, Ada, & Blackwell GPUs up to **`4,194,304` spins in `2.97 GiB` VRAM**. |
 | [**`axyndra-papers`**](https://github.com/Axyndra-Research/axyndra-papers) | [`v2026.12`](https://github.com/Axyndra-Research/axyndra-papers/releases/tag/v2026.12) | REVTeX 4.2 LaTeX sources, vector figures, Overleaf ZIPs, and arXiv tarballs for **Paper #1** ([Zenodo DOI 10.5281/zenodo.24962918](https://doi.org/10.5281/zenodo.24962918)), **Paper #2** ([DOI 10.5281/zenodo.24985384](https://doi.org/10.5281/zenodo.24985384)), and **Paper #3** ([DOI 10.5281/zenodo.24985386](https://doi.org/10.5281/zenodo.24985386)). |
 
