@@ -21,8 +21,8 @@ Our current focus is **Geometric Learning Theory**. We’re testing whether patt
 
 Two experiments in [axyndra-ttt](https://github.com/Axyndra-Research/axyndra-ttt) give us a starting point.
 
-- **When does compression save time?** On one DGX Spark at 256K context, a compressed cache generated 21.41 tokens/s versus 9.07 with a BF16 cache. Processing the prompt took about 336 seconds longer. The answer length matters. [Inspect the timing runs](https://github.com/Axyndra-Research/axyndra-ttt/blob/main/results/T2B-A10-EXTREME-128K-256K-35B.json).
-- **Which puzzles deserve extra training?** On 99 development puzzles, a selective policy solved 21 versus 15 with uniform training under one scoring rule. With majority voting the difference shrank to one puzzle. [Compare the scoring rules](https://github.com/Axyndra-Research/axyndra-ttt#selective-adaptation).
+- **When does compression save time?** On one DGX Spark with 131,072 synthetic input tokens, Qwen4 decoded at 22.94 tokens/s with CD-KV versus 13.28 with BF16. CD-KV took 76.3 seconds longer to process the prompt. Each rate is the median of three runs with 512 timed decode steps per run. [Inspect the timing runs](https://github.com/Axyndra-Research/axyndra-ttt/blob/main/results/T2B-A10-EXTREME-128K-256K-35B.json).
+- **Which puzzles deserve extra training?** On 99 ARC-AGI-1 development puzzles, selective training solved 21 versus 15 for uniform training with hybrid ranking. The two approaches used 294 and 297 training steps respectively. With majority voting, the scores were 18 and 17. [Compare the scoring rules](https://github.com/Axyndra-Research/axyndra-ttt#selective-adaptation).
 
 Both are lab results. Whether the same geometry helps a smaller model learn more efficiently remains an open question.
 
@@ -40,7 +40,7 @@ Our QOBLIB submissions cover 395 problem instances. Inspect the upstream reviews
 
 ## Replicate a result
 
-One question we’d like another lab to test is whether the faster decoder finishes a full request sooner on its hardware. Compare two output lengths on the same prompt. Report time to first token, total time and answer quality.
+One question we’d like another lab to test is whether the faster decoder finishes a full request sooner on its hardware. Test both caches at a short and a long output length on the same prompt. Start with the [replication notes and current limits](https://github.com/Axyndra-Research/axyndra-ttt#replicate-a-result). Report time to first token, total time and answer quality.
 
 Share a result or a counterexample in the relevant repository’s Issues tab. Include the commit, hardware, command and baseline so we can compare runs. Leave private prompts and credentials out of public logs.
 
