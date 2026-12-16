@@ -1,57 +1,47 @@
-<div align="center">
-  <a href="https://axyndra-research.org">
-    <img src="./logo-banner.png" alt="Axyndra Research — Intelligence without brute force." width="290" />
-  </a>
+<p align="center">
+  <a href="https://axyndra-research.org/"><img src="https://raw.githubusercontent.com/Axyndra-Research/Axyndra-Research/main/logo-banner.png" width="192" alt="Axyndra Research | Intelligence without brute force." /></a>
+</p>
 
-  <h3>Independent Computational Science Lab &middot; Structure-First GPU+Exact Optimization</h3>
+<p align="center">
+  <a href="https://axyndra-research.org/">Lab</a> ·
+  <a href="https://github.com/Axyndra-Research/axyndra-ttt">Q-Intelligence</a> ·
+  <a href="https://axyndra-research.org/q-genesis/">Q-Genesis</a> ·
+  <a href="https://github.com/Axyndra-Research/axyndra-papers">Preprints</a>
+</p>
 
-  <p>
-    <a href="https://axyndra-research.org"><strong>Website</strong></a> &middot;
-    <a href="https://axyndra-research.org/q-genesis/"><strong>Proof + Tools Hub</strong></a> &middot;
-    <a href="https://github.com/Axyndra-Research/axyndra-opt"><strong>axyndra-opt v0.1.2 (PyPI) + MCP</strong></a> &middot;
-    <a href="https://github.com/Axyndra-Research/axyndra-rg-ising"><strong>axyndra-rg-ising v0.2.0</strong></a> &middot;
-    <a href="https://github.com/Axyndra-Research/axyndra-papers"><strong>Papers #1&ndash;#3</strong></a> &middot;
-    <a href="https://doi.org/10.5281/zenodo.24985386"><strong>Paper #3 DOI</strong></a> &middot;
-    <a href="https://x.com/axyndraresearch"><strong>X (@axyndraresearch)</strong></a>
-  </p>
-</div>
+# Axyndra Research
 
----
+**Can a smaller model learn more from the same amount of computation?**
 
-### Mission
-**Axyndra Research** builds **structure-first GPU+Exact hybrid solvers** for computational physics and hard combinatorial optimization. Instead of scaling brute-force compute blindly, we exploit exact algebraic, dual, and geometric structure inside runtime-NVRTC CUDA kernels paired with open-source exact HiGHS LP/MILP verification on a single consumer NVIDIA RTX 4090—and publish every negative control where simpler classical methods win.
+We’re an independent lab studying efficient machine learning and computational physics. We look for structure that lets a computer do less work, then test where that advantage disappears.
 
----
+## Q-Intelligence
 
-### Live ZIB-QOBLIB Triple Crown (`395 / 395` CI-Verified, Zero Reference Leakage)
-Solved strictly from raw instance files on a single RTX 4090 (`$0` cloud spend) with independent zero-shared-code exact verification mirroring ZIB's official Rust checkers (**116 strict All-Time #1 records** vs. all open PRs + **34 proven global optimalities**):
+Our current focus is **Geometric Learning Theory**. We’re testing whether patterns inside a model can predict what it will learn, which updates it will retain, and when more training is worth the cost. Our longer-term goal is to train smaller models that solve harder problems with less computation.
 
-| QOBLIB Track | Live PR | Verified | vs. `main` | vs. All Open PRs | Proven Opt. | Headline Margin & Honest Boundary |
-|---|---|---:|---|---|---:|---|
-| **`08-network`** | [PR #109](https://github.com/ZIB-AOPT/QOBLIB/pull/109) | `13/13` | `10` new, `3` tie | **`10/10` #1** (`network14–23`) | `0` | Up to **`-20,302` (`-3.08%`)** via 32-lane warp LP duality (`259k–1.36M` digraphs/s); boundary: `network24` `+0.27%` |
-| **`06-portfolio`** | [PR #110](https://github.com/ZIB-AOPT/QOBLIB/pull/110) | `192/192` | **`192/192` undefeated** | **`84` #1 + `104` tie** (`128/128` undefeated on `a200`/`a400`) | **`24`** | Up to **`-986,875`** via rank-29 spectral factorization + 5 exact-`int64` warp CUDA kernels (`0`-bit drift); boundary: `4` `a050` `l1e-02` trail PR #105 |
-| **`04-steiner`** | [PR #111](https://github.com/ZIB-AOPT/QOBLIB/pull/111) | `190/190` | `147` first open, `2` imp., `39` tie, `2` `+1` | **`22` #1 + `153` tie** (`175/190` >= all PRs) | **`10`** | Up to **`-3`** vs. PR #88 (`-18` vs. PR #62) via single-launch block-sync CUDA Dreyfus–Wagner in **`19.7 s` mean** (vs. `600–5,437 s`); `15` trail by `+1..+2` |
+Two experiments in [axyndra-ttt](https://github.com/Axyndra-Research/axyndra-ttt) give us a starting point.
 
----
+- **When does compression save time?** On one DGX Spark at 256K context, a compressed cache generated 21.41 tokens/s versus 9.07 with a BF16 cache. Processing the prompt took about 336 seconds longer. The answer length matters. [Inspect the timing runs](https://github.com/Axyndra-Research/axyndra-ttt/blob/main/results/T2B-A10-EXTREME-128K-256K-35B.json).
+- **Which puzzles deserve extra training?** On 99 development puzzles, a selective policy solved 21 versus 15 with uniform training under one scoring rule. With majority voting the difference shrank to one puzzle. [Compare the scoring rules](https://github.com/Axyndra-Research/axyndra-ttt#selective-adaptation).
 
-### Open-Source Repositories & Publications
+Both are lab results. Whether the same geometry helps a smaller model learn more efficiently remains an open question.
 
-| Repository | Release | Summary |
-|---|---|---|
-| [**`axyndra-opt`**](https://github.com/Axyndra-Research/axyndra-opt) | [`v0.1.2`](https://github.com/Axyndra-Research/axyndra-opt/releases/tag/v0.1.2) &middot; [PyPI](https://pypi.org/project/axyndra-opt/) (MIT) | Unified Python + NVRTC-CUDA + HiGHS MILP suite (`solve_ising`, `solve_low_rank_qp`/`solve_portfolio`, `solve_network_qap`, `solve_steiner_packing`), automatic `detect_structure()` + `dense_full_rank_psd` gate, mandatory exact verification, **`23.35 s`** 5-regime `axyndra-opt bench`, and zero-dependency local **`axyndra-opt-mcp`** stdio server (`0.133 s` verified RAG allocation, `0.138 s` proven-optimal 3D routing). |
-| [**`axyndra-rg-ising`**](https://github.com/Axyndra-Research/axyndra-rg-ising) | [`v0.2.0`](https://github.com/Axyndra-Research/axyndra-rg-ising/releases/tag/v0.2.0) (MIT) | Standalone `4L-RG-v2`, 100%-GPU `CorrCore`/`CorrTunnel-RG` (`7/7` expander wins up to `9.58x` vs `v2`, $p=0.00195$), and `AEGSelfGate` — verified **`125/125`** across Ampere, Ada, & Blackwell GPUs up to **`4,194,304` spins in `2.97 GiB` VRAM**. |
-| [**`axyndra-papers`**](https://github.com/Axyndra-Research/axyndra-papers) | [`v2026.12`](https://github.com/Axyndra-Research/axyndra-papers/releases/tag/v2026.12) | REVTeX 4.2 LaTeX sources, vector figures, Overleaf ZIPs, and arXiv tarballs for **Paper #1** ([Zenodo DOI 10.5281/zenodo.24962918](https://doi.org/10.5281/zenodo.24962918)), **Paper #2** ([DOI 10.5281/zenodo.24985384](https://doi.org/10.5281/zenodo.24985384)), and **Paper #3** ([DOI 10.5281/zenodo.24985386](https://doi.org/10.5281/zenodo.24985386)). |
+## Q-Genesis
 
----
+We study when the structure of an optimization problem can help a classical solver find a better solution.
 
-> **Scientific Integrity & Published Negative Controls:**
-> Every release pairs exact verification with explicit failure boundaries:
-> - **`Q-Neural` (`Q06-E004B`):** GPU `AEG-QUBO` beat `0.05 s` coordinate descent on **`0 / 192`** real `Qwen3.5 BF16` quantization rows (dense full-rank PSD Hessians, `rank=512`, `0%` cal/eval overlap). Branch terminated and encoded as the automatic `dense_full_rank_psd` router gate in `axyndra-opt`.
-> - **Dense SK spin glasses & temporary MIS penalty relaxation (`P=1.15`, `0/9`):** Cleanly self-gated or rejected.
-> - **QOBLIB Boundaries:** `network24` (`+0.27%`), `4` `a050` `l1e-02` instances trailing PR #105 (`+991..+4,742`), and `15/190` `04-steiner` switchboxes trailing 600–5,437 s PRs by `+1..+2` (`2` `+1` vs. `main`).
+| If you want to… | Start here |
+| --- | --- |
+| Fit useful passages into a fixed prompt budget | [Try a three-passage example on CPU](https://github.com/Axyndra-Research/axyndra-opt#try-it-on-a-cpu) |
+| Test a GPU solver on a spin system | [Run one graph with RG-Ising](https://github.com/Axyndra-Research/axyndra-rg-ising#start-with-one-graph) |
+| Read the methods or check a published figure | [Browse three preprints and their sources](https://github.com/Axyndra-Research/axyndra-papers) |
 
-### Correspondence & External Reproduction
-- **Proof + Tools Hub:** https://axyndra-research.org/q-genesis/
-- **Lab Portal:** https://axyndra-research.org
-- **X (Twitter):** https://x.com/axyndraresearch (`@axyndraresearch`)
-- **Email:** chris@axyndra-research.org
+Our QOBLIB submissions cover 395 problem instances. Inspect the upstream reviews for [network design](https://github.com/ZIB-AOPT/QOBLIB/pull/109), [portfolio selection](https://github.com/ZIB-AOPT/QOBLIB/pull/110) and [Steiner tree packing](https://github.com/ZIB-AOPT/QOBLIB/pull/111).
+
+## Replicate a result
+
+One question we’d like another lab to test is whether the faster decoder finishes a full request sooner on its hardware. Compare two output lengths on the same prompt. Report time to first token, total time and answer quality.
+
+Share a result or a counterexample in the relevant repository’s Issues tab. Include the commit, hardware, command and baseline so we can compare runs. Leave private prompts and credentials out of public logs.
+
+[Contact Chris](mailto:chris@axyndra-research.org) · [Follow Axyndra on X](https://x.com/axyndraresearch)
